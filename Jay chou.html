@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>周杰伦官方互动站 | Jay Chou</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        jaygold: '#c8a456',
+                        jaydark: '#0c0c14',
+                        jaypurple: '#291b38'
+                    },
+                    fontFamily: {
+                        song: ['"Noto Serif SC"', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&display=swap');
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #0c0c14;
+            background-image: radial-gradient(#221530 0, transparent 60%);
+        }
+        .gold-text {
+            background: linear-gradient(135deg, #e6c880, #a8833c);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .album-card {
+            transform-style: preserve-3d;
+            transition: all 0.4s ease;
+        }
+        .album-card:hover {
+            transform: translateY(-10px) rotateY(3deg);
+            box-shadow: 0 15px 40px rgba(200, 164, 86, 0.25);
+        }
+        .vinyl {
+            transition: 0.5s ease;
+        }
+        .album-card:hover .vinyl {
+            transform: translateX(85%) rotate(360deg);
+        }
+        .animate-fade {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: 0.8s ease;
+        }
+        .animate-fade.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .player-progress::-webkit-slider-thumb {
+            appearance: none;
+            width:12px;
+            height:12px;
+            border-radius:50%;
+            background:#c8a456;
+        }
+        .timeline-item::before {
+            content:"";
+            position:absolute;
+            left:-32px;
+            top:8px;
+            width:14px;
+            height:14px;
+            border-radius:50%;
+            background:#c8a456;
+            box-shadow: 0 0 12px #c8a456;
+        }
+    </style>
+</head>
+<body class="text-gray-200 overflow-x-hidden font-sans">
+<!--导航栏-->
+<nav id="navbar" class="fixed w-full z-50 transition-all duration-500 py-4">
+    <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+        <a href="#home" class="text-2xl font-bold gold-text font-song">JAY CHOU</a>
+        <div class="hidden md:flex gap-8">
+            <a href="#home" class="hover:text-jaygold transition">首页</a>
+            <a href="#about" class="hover:text-jaygold transition">关于杰伦</a>
+            <a href="#albums" class="hover:text-jaygold transition">专辑殿堂</a>
+            <a href="#music" class="hover:text-jaygold transition">音乐播放器</a>
+            <a href="#timeline" class="hover:text-jaygold transition">演艺历程</a>
+        </div>
+        <button class="md:hidden text-xl"><i class="fa fa-bars"></i></button>
+    </div>
+</nav>
+
+<!--首页横幅-->
+<section id="home" class="min-h-screen flex items-center relative">
+    <div class="absolute inset-0 bg-gradient-to-r from-black/80 to-jaypurple/60"></div>
+    <div class="max-w-7xl mx-auto px-6 py-32 relative z-10">
+        <p class="text-jaygold mb-4 tracking-widest animate-fade">华语乐坛传奇音乐人</p>
+        <h1 class="text-[clamp(3rem,8vw,6rem)] font-song font-bold gold-text leading-tight animate-fade delay-100">周杰伦<br>Jay Chou</h1>
+        <p class="mt-6 text-lg max-w-xl text-gray-300 animate-fade delay-200">
+            一代人的青春，用旋律书写东方浪漫。中国风、R&B、说唱、古典交响，开创属于华语音乐的全新时代。
+        </p>
+        <div class="mt-10 flex gap-4 animate-fade delay-300">
+            <a href="#albums" class="px-7 py-3 bg-jaygold text-jaydark font-bold rounded hover:bg-yellow-400 transition">浏览经典专辑</a>
+            <a href="#music" class="px-7 py-3 border border-jaygold rounded hover:bg-jaygold/10 transition">开启音乐</a>
+        </div>
+    </div>
+</section>
+
+<!--关于杰伦-->
+<section id="about" class="max-w-7xl mx-auto px-6 py-24">
+    <div class="animate-fade">
+        <h2 class="text-4xl font-song gold-text text-center mb-16">关于周杰伦</h2>
+    </div>
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div class="animate-fade">
+            <p class="leading-relaxed text-gray-300">
+                周杰伦，1979年出生于台湾新北。2000年发行首张专辑《Jay》正式出道。
+                擅长将东西方音乐融合，独创周氏曲风。《青花瓷》《东风破》掀起华语中国风浪潮。
+            </p>
+            <p class="mt-4 leading-relaxed text-gray-300">
+                身兼歌手、词曲创作人、导演、演员。斩获金曲奖大满贯，无数作品成为跨时代经典，影响亿万听众。
+            </p>
+            <div class="grid grid-cols-3 gap-4 mt-8 text-center">
+                <div class="border border-jaygold/30 p-4 rounded-lg">
+                    <div class="text-3xl gold-text font-bold">2000+</div>
+                    <div class="text-sm text-gray-400">创作曲目</div>
+                </div>
+                <div class="border border-jaygold/30 p-4 rounded-lg">
+                    <div class="text-3xl gold-text font-bold">15+</div>
+                    <div class="text-sm text-gray-400">正式专辑</div>
+                </div>
+                <div class="border border-jaygold/30 p-4 rounded-lg">
+                    <div class="text-3xl gold-text font-bold">无数</div>
+                    <div class="text-sm text-gray-400">青春回忆</div>
+                </div>
+            </div>
+        </div>
+        <div class="animate-fade delay-200 rounded-xl overflow-hidden border border-jaygold/20">
+            <img src="https://p.qqan.com/up/2022-1/16413074238739997.jpg" alt="周杰伦" class="w-full object-cover">
+        </div>
+    </div>
+</section>
+
+<!--专辑殿堂【重点：全部专辑封面】-->
+<section id="albums" class="max-w-7xl mx-auto px-6 py-24">
+    <div class="animate-fade">
+        <h2 class="text-4xl font-song gold-text text-center mb-4">专辑殿堂</h2>
+        <p class="text-center text-gray-400 mb-16">悬停卡片，欣赏黑胶动效</p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <!--专辑1-->
+        <div class="album-card bg-jaypurple/40 rounded-xl p-4 relative overflow-hidden animate-fade">
+            <div class="vinyl absolute w-32 h-32 rounded-full bg-[#111] border-[4px] border-gray-700 top-1/2 -translate-y-1/2 right-[-110px] z-0"></div>
+            <img src="https://pic.baike.soso.com/ugc/baikepic2/28616/20230410152644-140107404_png_400_400_38324.jpg" class="w-full rounded relative z-10" alt="Jay">
+            <h3 class="mt-4 font-bold text-lg">Jay</h3>
+            <p class="text-gray-400 text-sm">2000</p>
+        </div>
+        <!--专辑2-->
+        <div class="album-card bg-jaypurple/40 rounded-xl p-4 relative overflow-hidden animate-fade delay-50">
+            <div class="vinyl absolute w-32 h-32 rounded-full bg-[#111] border-[4px] border-gray-700 top-1/2 -translate-y-1/2 right-[-110px] z-0"></div>
+            <img src="https://pic.baike.soso.com/ugc/baikepic2/28616/20230410152704-179416044_png_400_400_36766.jpg" class="w-full rounded relative z-10" alt="范特西">
+            <h3 class="mt-4 font-bold text-lg">范特西</h3>
+            <p class="text-gray-400 text-sm">2001</p>
+        </div>
+        <!--专辑3-->
+        <div class="album-card bg-jaypurple/40 rounded-xl p-4 relative overflow-hidden animate-fade delay-100">
+            <div class="vinyl absolute w-32 h-32 rounded-full bg-[#111] border-[4px] border-gray-700 top-1/2 -translate-y-1/2 right-[-110px] z-0"></div>
+            <img src="https://pic.baike.soso.com/ugc/baikepic2/28616/20230410152744-137473671_png_400_400_44277.jpg" class="w-full rounded relative z-10" alt="八度空间">
+            <h3 class="mt-4 font-bold text-lg">八度空间</h3>
+            <p class="text-gray-400 text-sm">2002</p>
+        </div>
+        <!--专辑4-->
+        <div class="album-card bg-jaypurple/40 rounded-xl p-4 relative overflow-hidden animate-fade delay-150">
+            <div class="vinyl absolute w-32 h-32 rounded-full bg-[#111] border-[4px] border-gray-700 top-1/2 -translate-y-1/2 right-[-110px] z-0"></div>
+            <img src="https://pic.baike.soso.com/ugc/baikepic2/28616/20230410152802-197319438_png_400_400_39431.jpg" class="w-full rounded relative z-10" alt="叶惠美">
+            <h3 class="mt-4 font-bold text-lg">叶惠美</h3>
+            <p class="text-gray-400 text-sm">2003</p>
+        </div>
+        <!--专辑5-->
+        <div class="album-card bg-jaypurple/40 rounded-xl p-4 relative overflow-hidden animate-fade delay-200">
+            <div class="vinyl absolute w-32 h-32 rounded-full bg-[#111] border-[4px] border-gray-700 top-1/2 -translate-y-1/2 right-[-110px] z-0"></div>
+            <img src="https://pic.baike.soso.com/ugc/baikepic2/28616/20230410152844-124434229_png_400_400_35713.jpg" class="w-full rounded relative z-10" alt="七里香">
+            <h3 class="mt-4 font-bold text-lg">七里香</h3>
+            <p class="text-gray-400 text-sm">2004</p>
+        </div>
+        <!--专辑6-->
+        <div class="album-card bg-jaypurple/40 rounded-xl p-4 relative overflow-hidden animate-fade delay-250">
+            <div class="vinyl absolute w-32 h-32 rounded-full bg-[#111] border-[4px] border-gray-700 top-1/2 -translate-y-1/2 right-[-110px] z-0"></div>
+            <img src="https://pic.baike.soso.com/ugc/baikepic2/28616/20230410152903-144024430_png_400_400_38696.jpg" class="w-full rounded relative z-10" alt="十一月的萧邦">
+            <h3 class="mt-4 font-bold text-lg">十一月的萧邦</h3>
+            <p class="text-gray-400 text-sm">2005</p>
+        </div>
+        <!--专辑7-->
+        <div class="album-card bg-jaypurple/40 rounded-xl p-4 relative overflow-hidden animate-fade delay-300">
+            <div class="vinyl absolute w-32 h-32 rounded-full bg-[#111] border-[4px] border-gray-700 top-1/2 -translate-y-1/2 right-[-110px] z-0"></div>
+            <img src="https://pic.baike.soso.com/ugc/baikepic2/28616/20230410152943-171431339_png_400_400_36210.jpg" class="w-full rounded relative z-10" alt="依然范特西">
+            <h3 class="mt-4 font-bold text-lg">依然范特西</h3>
+            <p class="text-gray-400 text-sm">2006</p>
+        </div>
+        <!--专辑8-->
+        <div class="album-card bg-jaypurple/40 rounded-xl p-4 relative overflow-hidden animate-fade delay-350">
+            <div class="vinyl absolute w-32 h-32 rounded-full bg-[#111] border-[4px] border-gray-700 top-1/2 -translate-y-1/2 right-[-110px] z-0"></div>
+            <img src="https://pic.baike.soso.com/ugc/baikepic2/28616/20230410152983-176126443_png_400_400_40424.jpg" class="w-full rounded relative z-10" alt="我很忙">
+            <h3 class="mt-4 font-bold text-lg">我很忙</h3>
+            <p class="text-gray-400 text-sm">2007</p>
+        </div>
+    </div>
+</section>
+
+<!--音乐播放器区域-->
+<section id="music" class="max-w-5xl mx-auto px-6 py-24">
+    <div class="animate-fade">
+        <h2 class="text-4xl font-song gold-text text-center mb-12">在线音乐播放器</h2>
+    </div>
+    <div class="bg-jaypurple/40 rounded-2xl p-6 animate-fade border border-jaygold/20">
+        <audio id="audioPlayer" preload="metadata">
+        <div class="flex flex-col md:flex-row gap-6 items-center">
+            <img id="playCover" src="https://pic.baike.soso.com/ugc/baikepic2/28616/20230410152844-124434229_png_400_400_35713.jpg" class="w-48 rounded-lg shadow-lg">
+            <div class="w-full">
+                <h3 id="songName" class="text-2xl font-bold gold-text">七里香</h3>
+                <p class="text-gray-400">周杰伦</p>
+                <div class="my-5">
+                    <input type="range" class="player-progress w-full h-1 bg-gray-700 rounded" id="progress" value="0" min="0" max="100">
+                </div>
+                <div class="flex gap-5 items-center text-xl">
+                    <button id="prevBtn"><i class="fa fa-step-backward"></i></button>
+                    <button id="playBtn" class="text-3xl text-jaygold"><i class="fa fa-play"></i></button>
+                    <button id="nextBtn"><i class="fa fa-step-forward"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="mt-8 grid grid-cols-2 md:grid-cols-3 gap-3" id="songList">
+        </div>
+    </div>
+</section>
+
+<!--演艺时间线-->
+<section id="timeline" class="max-w-4xl mx-auto px-6 py-24">
+    <div class="animate-fade">
+        <h2 class="text-4xl font-song gold-text text-center mb-16">演艺历程</h2>
+    </div>
+    <div class="border-l border-jaygold/30 pl-10 space-y-12">
+        <div class="timeline-item relative animate-fade">
+            <h4 class="text-jaygold font-bold">2000</h4>
+            <p>首张专辑《Jay》正式发行，横空出世</p>
+        </div>
+        <div class="timeline-item relative animate-fade delay-50">
+            <h4 class="text-jaygold font-bold">2003</h4>
+            <p>专辑《叶惠美》，《以父之名》轰动乐坛</p>
+        </div>
+        <div class="timeline-item relative animate-fade delay-100">
+            <h4 class="text-jaygold font-bold">2004</h4>
+            <p>《七里香》发行，成为一代人夏日神曲</p>
+        </div>
+        <div class="timeline-item relative animate-fade delay-150">
+            <h4 class="text-jaygold font-bold">2007</h4>
+            <p>《青花瓷》诞生，国风音乐巅峰之作</p>
+        </div>
+        <div class="timeline-item relative animate-fade delay-200">
+            <h4 class="text-jaygold font-bold">至今</h4>
+            <p>持续创作、巡演，陪伴无数听众成长</p>
+        </div>
+    </div>
+</section>
+
+<!--页脚-->
+<footer class="py-10 text-center border-t border-jaygold/20">
+    <p class="text-gray-400">周杰伦官方互动站 · 仅供前端展示学习 | Jay Chou Fan Page</p>
+</footer>
+
+<script>
+//歌曲库
+const songs = [
+    {name:"七里香",src:"https://music.163.com/song/media/outer/url?id=208378.mp3",cover:"https://pic.baike.soso.com/ugc/baikepic2/28616/20230410152844-124434229_png_400_400_35713.jpg"},
+    {name:"青花瓷",src:"https://music.163.com/song/media/outer/url?id=186016.mp3",cover:"https://pic.baike.soso.com/ugc/baikepic2/28616/20230410152983-176126443_png_400_400_40424.jpg"},
+    {name:"晴天",src:"https://music.163.com/song/media/outer/url?id=208370.mp3",cover:"https://pic.baike.soso.com/ugc/baikepic2/28616/20230410152844-124434229_png_400_400_35713.jpg"},
+    {name:"东风破",src:"https://music.163.com/song/media/outer/url?id=208392.mp3",cover:"https://pic.baike.soso.com/ugc/baikepic2/28616/20230410152802-197319438_png_400_400_39431.jpg"},
+    {name:"以父之名",src:"https://music.163.com/song/media/outer/url?id=208408.mp3",cover:"https://pic.baike.soso.com/ugc/baikepic2/28616/20230410152802-197319438_png_400_400_39431.jpg"},
+    {name:"稻香",src:"https://music.163.com/song/media/outer/url?id=257062.mp3",cover:"https://pic.baike.soso.com/ugc/baikepic2/28616/20230410153024-131444640_png_400_400_36124.jpg"}
+];
+
+let currentIndex = 0;
+const audio = document.getElementById("audioPlayer");
+const playBtn = document.getElementById("playBtn");
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+const songNameDom = document.getElementById("songName");
+const playCover = document.getElementById("playCover");
+const progress = document.getElementById("progress");
+const songListDom = document.getElementById("songList");
+let isPlaying = false;
+
+//渲染歌单
+function renderList(){
+    songs.forEach((item,idx)=>{
+        const div = document.createElement("div");
+        div.className = "p-3 rounded bg-jaypurple/60 hover:bg-jaygold/20 cursor-pointer transition";
+        div.innerText = item.name;
+        div.onclick = ()=>loadSong(idx);
+        songListDom.appendChild(div);
+    })
+}
+
+function loadSong(i){
+    currentIndex = i;
+    const s = songs[i];
+    audio.src = s.src;
+    songNameDom.innerText = s.name;
+    playCover.src = s.cover;
+    if(isPlaying) audio.play();
+}
+
+//播放暂停
+playBtn.onclick = ()=>{
+    if(isPlaying){
+        audio.pause();
+        playBtn.innerHTML = '<i class="fa fa-play"></i>';
+    }else{
+        audio.play();
+        playBtn.innerHTML = '<i class="fa fa-pause"></i>';
+    }
+    isPlaying = !isPlaying;
+}
+
+//上下曲
+nextBtn.onclick = ()=>{
+    currentIndex = (currentIndex+1)%songs.length;
+    loadSong(currentIndex);
+    if(isPlaying) audio.play();
+}
+prevBtn.onclick = ()=>{
+    currentIndex = (currentIndex-1+songs.length)%songs.length;
+    loadSong(currentIndex);
+    if(isPlaying) audio.play();
+}
+
+//进度条
+audio.ontimeupdate = ()=>{
+    const per = audio.currentTime/audio.duration*100;
+    progress.value = per||0;
+}
+progress.oninput = ()=>{
+    const t = progress.value/100*audio.duration;
+    audio.currentTime = t;
+}
+
+//播放结束切下一首
+audio.onended = ()=>{
+    nextBtn.click();
+}
+
+//滚动动画
+const observer = new IntersectionObserver((list)=>{
+    list.forEach(item=>{
+        if(item.isIntersecting){
+            item.target.classList.add("show");
+        }
+    })
+},{threshold:0.15})
+document.querySelectorAll(".animate-fade").forEach(el=>observer.observe(el));
+
+//导航栏滚动变色
+window.onscroll = ()=>{
+    const nav = document.getElementById("navbar");
+    if(window.scrollY>80){
+        nav.classList.add("bg-black/85","backdrop-blur-md");
+    }else{
+        nav.classList.remove("bg-black/85","backdrop-blur-md");
+    }
+}
+
+//初始化
+renderList();
+loadSong(0);
+</script>
+</body>
+</html>
